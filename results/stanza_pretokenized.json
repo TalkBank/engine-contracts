@@ -1,6 +1,6 @@
 {
   "engine": "stanza",
-  "engine_version": "1.12.0",
+  "engine_version": "1.12.1",
   "language": "en",
   "processors": "tokenize,pos,lemma,depparse",
   "boundary_tests": [
