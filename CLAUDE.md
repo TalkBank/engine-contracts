@@ -1,12 +1,15 @@
 # CLAUDE.md
 
+**Status:** Historical (dormant project; CORRECTED 2026-07-25: batchalign3 lives in talkbank-tools crates, the CHAT model in chatter)
+**Last updated:** 2026-07-25 22:21 EDT
+
 **Last modified:** 2026-03-27 17:31 EDT
 
 ## Overview
 
 `engine-contracts` is a standalone test and documentation project that pins down
 the exact text input contracts of every NLP engine used by
-[batchalign3](https://github.com/TalkBank/batchalign3). It answers the question
+[batchalign3](https://TalkBank/talkbank-tools (batchalign crates)). It answers the question
 **"clean for what?"** — each engine has its own notion of acceptable input, and
 this project discovers, documents, and continuously verifies those contracts.
 
