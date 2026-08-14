@@ -10,7 +10,7 @@
 `engine-contracts` is a standalone test and documentation project that pins down
 the exact text input contracts of every NLP engine used by
 [batchalign3](https://TalkBank/talkbank-tools (batchalign crates)). It answers the question
-**"clean for what?"** — each engine has its own notion of acceptable input, and
+**"clean for what?"**: each engine has its own notion of acceptable input, and
 this project discovers, documents, and continuously verifies those contracts.
 
 The project produces:
@@ -82,7 +82,7 @@ engine-contracts/
 
 ### Python Version and Tooling
 
-- Python **3.12**. Use `uv` exclusively — `pip` is banned.
+- Python **3.12**. Use `uv` exclusively; `pip` is banned.
 - `uv run` for all commands. Never `python -m` directly.
 - `pyproject.toml` is the single source of truth for dependencies.
 
@@ -106,7 +106,7 @@ across function boundaries when the value has semantic meaning.
   CharIndex = NewType("CharIndex", int)
   UnicodeCodepoint = NewType("UnicodeCodepoint", str)
   ```
-- Use `dataclasses` or Pydantic `BaseModel` for structured probe results —
+- Use `dataclasses` or Pydantic `BaseModel` for structured probe results:
   never raw `dict[str, Any]`.
 - Parse raw values into typed wrappers at the boundary (CLI args, JSON
   deserialization). Interior code operates on typed values only.
@@ -134,8 +134,8 @@ Use `enum.Enum` or `typing.Literal` for multi-state values:
 ```python
 class HazardLevel(enum.Enum):
     SAFE = "safe"
-    WARNING = "warning"          # Maps to wildcard/UNK — imprecise but functional
-    CRITICAL = "critical"        # Maps to blank/padding — corrupts alignment
+    WARNING = "warning"          # Maps to wildcard/UNK, imprecise but functional
+    CRITICAL = "critical"        # Maps to blank/padding, corrupts alignment
     NOT_IN_DICTIONARY = "absent" # Character not recognized at all
 ```
 
@@ -146,11 +146,18 @@ class HazardLevel(enum.Enum):
 - Every probe script must document: what engine it probes, what version was
   tested, what the output format is, and what upstream docs it references.
 - All docs must have `Last modified` timestamps. Run `date '+%Y-%m-%d %H:%M %Z'`
-  to get the real time — never guess.
+  to get the real time; never guess.
 
 ### Testing
 
-- **Red/green TDD** for all contract tests.
+- **Types first, then red/green TDD.** Ask what type change makes a defect
+  unrepresentable before writing the test; where a shape can carry it, the
+  compiler is the better failing test and the type change should delete the
+  tests it obsoletes. **This repo is the clearest case where tests survive that
+  question**: a contract test asserts what a real engine actually does, which is
+  the outside world, and no type of ours reaches it. So contract tests stay
+  primary here, and the type question applies to the code that models,
+  serializes and compares their results.
 - Contract tests assert on committed baseline results in `results/`.
 - Probe scripts are marked `@pytest.mark.probe` (slow, loads models).
 - Contract tests are marked `@pytest.mark.contract` (fast, reads JSON).
@@ -199,7 +206,7 @@ must be verified against the actual code/engine behavior it depicts.
 
 ## Related Projects
 
-- `talkbank-tools` — shared CHAT data model (defines `Word::cleaned_text()`)
-- `batchalign3` — NLP pipeline (implements engine-boundary normalization)
-- `docs/cleaned-text-consumer-audit.md` in `talkbank-dev` — the audit that
+- `talkbank-tools`: shared CHAT data model (defines `Word::cleaned_text()`)
+- `batchalign3`: NLP pipeline (implements engine-boundary normalization)
+- The internal consumer audit (not public): the audit that
   motivated this project
