@@ -11,6 +11,10 @@ dependencies = [
     "pydantic>=2.0",
 ]
 
+[project.scripts]
+stanza-version-probe = "engine_contracts.probes.stanza_version_probe:main"
+stanza-lexicon-shape = "engine_contracts.probes.stanza_lexicon_shape:main"
+
 [project.optional-dependencies]
 # Engine groups — install only what you need to probe
 wave2vec = ["torchaudio>=2.0", "torch>=2.0"]
@@ -33,6 +37,7 @@ dev = [
     "engine-contracts[all]",
     "pytest>=8.0",
     "mypy>=1.10",
+    "ruff>=0.6",
 ]
 
 [build-system]
@@ -74,3 +79,9 @@ module = [
     "sentencepiece.*",
 ]
 ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
