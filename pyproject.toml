@@ -2,7 +2,7 @@
 name = "engine-contracts"
 version = "0.1.0"
 description = "Text input contract probes and tests for TalkBank NLP engines"
-readme = "CLAUDE.md"
+readme = "AGENTS.md"
 requires-python = ">=3.15"
 license = { text = "MIT" }
 

@@ -1,7 +1,7 @@
-# CLAUDE.md
+# AGENTS.md
 
 **Status:** Historical (dormant project; CORRECTED 2026-07-25: batchalign3 lives in talkbank-tools crates, the CHAT model in chatter)
-**Last updated:** 2026-07-25 22:21 EDT
+**Last updated:** 2026-09-22 18:02 EDT
 
 **Last modified:** 2026-03-27 17:31 EDT
 
@@ -46,7 +46,7 @@ uv run python -m engine_contracts.probes.wave2vec   # Run one probe standalone
 
 ```
 engine-contracts/
-├── CLAUDE.md                    # This file
+├── AGENTS.md                    # This file
 ├── pyproject.toml               # uv project: dependencies, pytest config
 ├── src/
 │   └── engine_contracts/
